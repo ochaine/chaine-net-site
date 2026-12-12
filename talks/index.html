@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olivier Chaine · Speaking on the Agentic Enterprise</title>
+<meta name="description" content="Keynotes, panels and executive briefings on agentic AI: how agents change who evaluates, decides and operates. Book Olivier Chaine for your event.">
+<meta property="og:site_name" content="Olivier Chaine">
+<meta property="og:title" content="Olivier Chaine · Speaking on the Agentic Enterprise">
+<meta property="og:description" content="Keynotes, panels and executive briefings on agentic AI, from someone who has built personalization and AI systems in production.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.chaine.net/talks/">
+<meta property="og:image" content="https://www.chaine.net/talks/predictivedna-2010.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.chaine.net/talks/">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+:root{
+  --ink:#0B1426; --ink-2:#13203A; --line:rgba(255,255,255,.10);
+  --text:#E9EDF5; --muted:#9AA6BD; --red:#E8413A; --red-soft:rgba(232,65,58,.14);
+  --paper:#F6F4EF; --paper-ink:#111827; --paper-muted:#5B6474; --paper-line:#E2DED5;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"ss01","cv11";background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+@supports (font-variation-settings:normal){body{font-family:InterVariable,Inter,system-ui,sans-serif}}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--red)}
+h1,h2,h3{font-family:"Inter Display",InterDisplay,Inter,sans-serif;letter-spacing:-.025em;line-height:1.08}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(11,20,38,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .brand{font-weight:650;text-decoration:none;letter-spacing:-.01em}
+nav .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+nav .links a{text-decoration:none}
+nav .links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:#d4342e;transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.25);color:var(--text)}
+.btn.ghost:hover{border-color:#fff;background:transparent}
+nav .btn{padding:8px 16px;font-size:14px}
+
+/* hero */
+.hero{padding:96px 0 84px;background:radial-gradient(1000px 500px at 85% -10%,rgba(232,65,58,.18),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(64,110,200,.16),transparent 60%)}
+.hero h1{font-size:clamp(42px,6.4vw,78px);font-weight:700;margin:18px 0 24px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lede{font-size:clamp(18px,2vw,21px);color:#C9D1E0;max-width:60ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.creds{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:72px}
+.creds div{background:var(--ink);padding:22px 22px 20px}
+.creds b{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.creds span{font-size:13.5px;color:var(--muted)}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(30px,3.8vw,44px);margin-top:12px}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:17px}
+
+/* talks */
+.talks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.talk{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+.talk .num{font-size:13px;color:var(--red);font-weight:600;letter-spacing:.08em}
+.talk h3{font-size:24px;margin:10px 0 12px}
+.talk p{color:#C2CADA;font-size:15.5px}
+.talk ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;font-size:14.5px;color:var(--muted)}
+.talk li{padding-left:18px;position:relative}
+.talk li:before{content:"";position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--red)}
+.talk .fit{margin-top:auto;padding-top:20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:22px}
+
+/* thesis */
+.thesis{background:var(--paper);color:var(--paper-ink)}
+.thesis .sec-head p{color:var(--paper-muted)}
+.shifts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--paper-ink)}
+.shift{padding:24px 22px 8px 0}
+.shift+.shift{padding-left:22px;border-left:1px solid var(--paper-line)}
+.shift h4{font-size:17px;letter-spacing:-.01em;margin:8px 0 8px}
+.shift p{font-size:14.5px;color:var(--paper-muted)}
+.shift .k{font-size:12px;font-weight:600;color:var(--red);letter-spacing:.1em}
+
+/* archive */
+.archive{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
+.archive img{width:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);border:1px solid var(--line)}
+.archive h2{font-size:clamp(28px,3.4vw,40px);margin:12px 0 18px}
+.archive p{color:#C2CADA;margin-bottom:14px;font-size:16.5px}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.format{border:1px solid var(--line);border-radius:14px;padding:24px}
+.format h4{font-size:17px;margin-bottom:6px}
+.format .len{font-size:13px;color:var(--red);font-weight:600;margin-bottom:10px}
+.format p{font-size:14.5px;color:var(--muted)}
+
+/* bio */
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bio-card{background:var(--ink-2);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative}
+.bio-card h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.bio-card p{font-size:15px;color:#D2D8E4}
+.bio-card p+p{margin-top:12px}
+.copy{position:absolute;top:22px;right:22px;background:transparent;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.copy:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+
+/* form */
+.book{background:linear-gradient(180deg,var(--ink) 0%,#0E1A31 100%);border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.book-side p{color:#C2CADA;margin-top:16px}
+.book-side ol{margin:28px 0 0;padding-left:0;list-style:none;display:grid;gap:18px;counter-reset:s}
+.book-side li{counter-increment:s;padding-left:44px;position:relative;font-size:15px;color:#C2CADA}
+.book-side li b{color:var(--text);display:block}
+.book-side li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--red-soft);color:var(--red);font-weight:700;font-size:13px;display:grid;place-items:center}
+form{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-size:13px;font-weight:550;color:#C9D1E0}
+label .opt{color:var(--muted);font-weight:400}
+input,select,textarea{font:inherit;font-size:15px;color:var(--text);background:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#5F6B82}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+input[type=date]{color-scheme:dark}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14px;cursor:pointer;transition:.15s}
+.chips input{width:auto;accent-color:var(--red)}
+.chips label:has(input:checked){border-color:var(--red);background:var(--red-soft);color:#fff}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+.form-foot small{color:var(--muted);font-size:13px}
+.hp{position:absolute;left:-9999px}
+.sent{display:none;grid-column:1/-1;text-align:center;padding:40px 10px}
+.sent h3{font-size:28px;margin-bottom:10px}
+.sent p{color:#C2CADA}
+form.is-sent > :not(.sent){display:none}
+form.is-sent .sent{display:block}
+
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+
+@media (max-width:900px){
+  nav .links{display:none}
+  .creds{grid-template-columns:repeat(2,1fr)}
+  .talks,.bio,.archive,.book-grid{grid-template-columns:1fr}
+  .archive{gap:36px}
+  .shifts{grid-template-columns:1fr 1fr}
+  .shift:nth-child(3){padding-left:0;border-left:0}
+  .formats{grid-template-columns:1fr 1fr}
+  section{padding:72px 0}
+  .hero{padding:64px 0 60px}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  form{grid-template-columns:1fr;padding:22px}
+  .shifts,.formats{grid-template-columns:1fr}
+  .shift+.shift{padding-left:0;border-left:0;border-top:1px solid var(--paper-line)}
+  .talk{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/">Olivier Chaine</a>
+    <div class="links">
+      <a href="#talks">Talks</a>
+      <a href="#thesis">Thesis</a>
+      <a href="#formats">Formats</a>
+      <a href="#bio">Bio</a>
+    </div>
+    <a class="btn" href="#book">Book a talk</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Keynotes · Panels · Executive briefings</div>
+    <h1>Agents are changing who <em>decides.</em></h1>
+    <p class="lede">I help leadership teams and conference audiences understand what agentic AI really changes: who evaluates, who decides and who operates. I speak as someone who has built AI systems in production, from early recommendation engines to today's agents.</p>
+    <div class="cta">
+      <a class="btn" href="#book">Request Olivier for your event →</a>
+      <a class="btn ghost" href="#talks">See talk topics</a>
+    </div>
+
+    <div class="creds">
+      <div><b>Engineering Leader, Meta</b><span>AI infrastructure &amp; agentic systems at scale</span></div>
+      <div><b>Founder, Magnify360</b><span>Early ML personalization platform, acquired</span></div>
+      <div><b>CTO, twice</b><span>Recruited by the board at Content.ad and TargetX</span></div>
+      <div><b>Two US patents</b><span>Real-time behavioral personalization</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="talks">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Signature talks</div>
+      <h2>Talks that leave the room with a plan, not just a vocabulary.</h2>
+      <p>Each talk is tailored to the audience: a board, an engineering org, a marketing summit or a founder community.</p>
+    </div>
+    <div class="talks">
+      <article class="talk">
+        <div class="num">01 · KEYNOTE</div>
+        <h3>The Agentic Enterprise</h3>
+        <p>Four shifts in who evaluates, decides and operates, and what they mean for how companies are run, sold to and built.</p>
+        <ul>
+          <li>Internal ops: workflows run by agents, with people handling the exceptions</li>
+          <li>External ops: from SLAs to service that resolves issues before the client asks</li>
+          <li>Client relationships: from vendor portal to embedded partner</li>
+          <li>Market demand: when buyer agents compare everything on the merits</li>
+        </ul>
+        <div class="fit">Best for: executive offsites, industry conferences, boards</div>
+      </article>
+      <article class="talk">
+        <div class="num">02 · KEYNOTE</div>
+        <h3>When Your Customer Has an Agent</h3>
+        <p>For years, personalization meant the seller modeling the buyer. Personal agents flip that around. What happens to marketing, pricing and loyalty when every customer has a representative that knows what they want?</p>
+        <ul>
+          <li>From "personalize the pitch" to "get chosen by the agent"</li>
+          <li>Why total cost, terms and reliability beat the hero image</li>
+          <li>What brands should build now</li>
+        </ul>
+        <div class="fit">Best for: marketing, commerce and ad-tech audiences</div>
+      </article>
+      <article class="talk">
+        <div class="num">03 · TECHNICAL TALK</div>
+        <h3>Running Agents in Production</h3>
+        <p>What it takes to move from demo to dependable: infrastructure, evaluation, guardrails and the org design around systems that act on their own.</p>
+        <ul>
+          <li>Reliability and evaluation for non-deterministic systems</li>
+          <li>Where humans belong in the loop</li>
+          <li>Building and leading teams for agentic systems</li>
+        </ul>
+        <div class="fit">Best for: engineering leadership, CTO forums, developer conferences</div>
+      </article>
+      <article class="talk">
+        <div class="num">04 · FIRESIDE / BRIEFING</div>
+        <h3>From Recommendation Engines to Agents</h3>
+        <p>Lessons from building personalization and ML systems that actually shipped, and what carries over to agentic AI. Practical, candid and full of stories.</p>
+        <ul>
+          <li>What we got right reading individual intent in real time</li>
+          <li>What scale really teaches you about AI systems</li>
+          <li>How to decide where to bet, and when</li>
+        </ul>
+        <div class="fit">Best for: founder communities, investors, business schools</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="thesis" class="thesis">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">The thesis</div>
+      <h2>Agents are changing who (or what) evaluates, decides and operates.</h2>
+      <p>The same shifts apply to large enterprises and startups. The question isn't whether to adopt agents. It's which decisions you're ready to hand over, and how to be chosen when your customers' agents are deciding.</p>
+    </div>
+    <div class="shifts">
+      <div class="shift"><div class="k">SHIFT 1</div><h4>Internal ops</h4><p>Workflows run by agents. People handle the exceptions and the judgment calls.</p></div>
+      <div class="shift"><div class="k">SHIFT 2</div><h4>External ops</h4><p>From SLAs to service that resolves issues before the client asks.</p></div>
+      <div class="shift"><div class="k">SHIFT 3</div><h4>Client relationships</h4><p>From vendor portal to embedded partner inside the client's operating system.</p></div>
+      <div class="shift"><div class="k">SHIFT 4</div><h4>Market demand</h4><p>Buyer agents compare total cost, terms and fine print, so demand flows to whoever is best on the merits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap archive">
+    <img src="predictivedna-2010.jpg" alt="predictiveDNA slide from Olivier's 2010 INSEAD talk: the signals Magnify360 read per visitor, per page view" width="1000" height="1250">
+    <div>
+      <div class="eyebrow">From the archive · INSEAD, 2010</div>
+      <h2>I've been talking about the individual for a long time.</h2>
+      <p>In 2010 I told a room at INSEAD that the future of every online interaction depends on understanding each person's psychology, needs and motivation. At Magnify360 we built that: real-time profiles of 200M+ visitors for brands like Intuit, Citrix and HSBC.</p>
+      <p>The insight still holds. What's changing is who holds that understanding. It's moving from the seller to the buyer's own agent. That arc, from personalization to personal agents, runs through every talk I give.</p>
+    </div>
+  </div>
+</section>
+
+<section id="formats" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Formats</div>
+      <h2>On stage, on a panel or in the boardroom.</h2>
+    </div>
+    <div class="formats">
+      <div class="format"><h4>Keynote</h4><div class="len">20–45 min</div><p>A signature talk tailored to your audience, with Q&amp;A.</p></div>
+      <div class="format"><h4>Fireside chat</h4><div class="len">30–45 min</div><p>A moderated conversation, candid and story-driven.</p></div>
+      <div class="format"><h4>Panel</h4><div class="len">30–60 min</div><p>A practitioner's view next to investors, researchers or operators.</p></div>
+      <div class="format"><h4>Executive briefing</h4><div class="len">60–120 min</div><p>A private session for a leadership team or board adopting agentic AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="bio" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">For organizers</div>
+      <h2>Speaker bio</h2>
+      <p>Feel free to use either version in programs and promotion.</p>
+    </div>
+    <div class="bio">
+      <div class="bio-card">
+        <h4>Short bio</h4>
+        <button class="copy" data-copy="bio-short">Copy</button>
+        <p id="bio-short">Olivier Chaine is an engineering leader at Meta working on AI infrastructure and agentic systems at scale. He founded Magnify360, one of the first machine-learning personalization platforms, and was twice recruited by the board as CTO. He speaks and advises on how agentic AI is changing who evaluates, decides and operates.</p>
+      </div>
+      <div class="bio-card">
+        <h4>Full bio</h4>
+        <button class="copy" data-copy="bio-long">Copy</button>
+        <div id="bio-long">
+          <p>Olivier Chaine builds systems that understand what each person wants, and act on it. Today he leads large engineering teams at Meta across AI infrastructure, performance optimization and agentic systems at scale.</p>
+          <p>Earlier, he founded Magnify360, one of the first machine-learning personalization platforms, which profiled 200M+ visitors in real time for brands including Intuit, Citrix and HSBC. The company earned two US patents and was acquired. He was recruited by the board as CTO of Content.ad, a global ad network, where he rebuilt the platform to handle 2.4B+ transactions a day, and of TargetX, one of the top five platforms in higher education. He also built real-time offer matching at LowerMyBills and a 1:1 recommendations engine at Ticketmaster.</p>
+          <p>Olivier is an angel investor and advisor (AllTrails, OMC and others) and speaks on the agentic enterprise. He is based in the San Francisco Bay Area. Views are his own, not Meta's.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <div class="wrap book-grid">
+    <div class="book-side">
+      <div class="eyebrow">Book a talk</div>
+      <h2 style="font-size:clamp(30px,3.6vw,42px);margin-top:12px">Tell me about your event.</h2>
+      <p>A few details help me tell you quickly whether it's a fit, and which talk would serve your audience best.</p>
+      <ol>
+        <li><b>Share the basics</b>Event, audience, date and format.</li>
+        <li><b>I'll reply within a few days</b>With availability, a suggested topic and any questions.</li>
+        <li><b>Short prep call</b>We tailor the talk to your audience and goals.</li>
+      </ol>
+      <p style="margin-top:28px;font-size:14px;color:var(--muted)">Prefer a direct message? Reach me on <a href="https://www.linkedin.com/in/chaine/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+
+    <form id="intake" action="https://formsubmit.co/olivier@chaine.net" method="POST">
+      <input type="hidden" name="_subject" value="Speaking request via chaine.net/talks">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" value="https://www.chaine.net/talks/?sent=1#book">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="f"><label for="name">Your name</label><input id="name" name="Name" required autocomplete="name"></div>
+      <div class="f"><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+      <div class="f"><label for="org">Organization</label><input id="org" name="Organization" required autocomplete="organization"></div>
+      <div class="f"><label for="role">Your role <span class="opt">(optional)</span></label><input id="role" name="Role" autocomplete="organization-title"></div>
+
+      <div class="f full"><label for="event">Event name &amp; website</label><input id="event" name="Event" required placeholder="e.g. AI Leaders Summit 2027 · example.com"></div>
+
+      <div class="f"><label for="date">Event date</label><input id="date" type="date" name="Event date"></div>
+      <div class="f"><label for="loc">Location</label><input id="loc" name="Location" placeholder="City, or virtual"></div>
+
+      <div class="f full"><label>Format</label>
+        <div class="chips">
+          <label><input type="checkbox" name="Format" value="Keynote"> Keynote</label>
+          <label><input type="checkbox" name="Format" value="Fireside chat"> Fireside chat</label>
+          <label><input type="checkbox" name="Format" value="Panel"> Panel</label>
+          <label><input type="checkbox" name="Format" value="Executive briefing"> Executive briefing</label>
+          <label><input type="checkbox" name="Format" value="Podcast / interview"> Podcast / interview</label>
+          <label><input type="checkbox" name="Format" value="Advisory board"> Advisory board</label>
+        </div>
+      </div>
+
+      <div class="f"><label for="topic">Topic of interest</label>
+        <select id="topic" name="Topic">
+          <option>The Agentic Enterprise</option>
+          <option>When Your Customer Has an Agent</option>
+          <option>Running Agents in Production</option>
+          <option>From Recommendation Engines to Agents</option>
+          <option>Something tailored / not sure yet</option>
+        </select>
+      </div>
+      <div class="f"><label for="size">Audience size</label>
+        <select id="size" name="Audience size">
+          <option value="">Select…</option>
+          <option>Under 50</option><option>50–200</option><option>200–1,000</option><option>1,000+</option>
+        </select>
+      </div>
+
+      <div class="f full"><label for="aud">Who's in the audience?</label><input id="aud" name="Audience" placeholder="e.g. CIOs and VPs of engineering at enterprise companies"></div>
+
+      <div class="f"><label for="len">Speaking slot</label>
+        <select id="len" name="Slot length">
+          <option value="">Select…</option>
+          <option>Under 20 min</option><option>20–30 min</option><option>30–45 min</option><option>45–60 min</option><option>Half day or longer</option>
+        </select>
+      </div>
+      <div class="f"><label for="budget">Honorarium &amp; travel</label>
+        <select id="budget" name="Honorarium">
+          <option value="">Select…</option>
+          <option>Paid honorarium + travel</option>
+          <option>Travel covered, no honorarium</option>
+          <option>Non-profit / academic</option>
+          <option>Virtual, discuss</option>
+          <option>Let's discuss</option>
+        </select>
+      </div>
+
+      <div class="f full"><label for="msg">Anything else? <span class="opt">(goals, theme, other speakers, deadlines)</span></label><textarea id="msg" name="Message"></textarea></div>
+
+      <div class="form-foot">
+        <small>Your details are only used to reply to this request.</small>
+        <button class="btn" type="submit">Send request →</button>
+      </div>
+
+      <div class="sent" role="status">
+        <h3>Thank you. Request received.</h3>
+        <p>I'll get back to you within a few days. In the meantime, feel free to connect on <a href="https://www.linkedin.com/in/chaine/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Olivier Chaine · Views my own, not Meta's.</span>
+    <span><a href="/">chaine.net</a> · <a href="https://www.linkedin.com/in/chaine/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+if (new URLSearchParams(location.search).get('sent') === '1') {
+  document.getElementById('intake').classList.add('is-sent');
+}
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = document.getElementById(b.dataset.copy).innerText.trim();
+    navigator.clipboard.writeText(t).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

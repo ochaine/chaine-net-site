@@ -335,10 +335,7 @@ footer a:hover{color:#fff}
       <p style="margin-top:28px;font-size:14px;color:var(--muted)">Prefer a direct message? Reach me on <a href="https://www.linkedin.com/in/chaine/" target="_blank" rel="noopener">LinkedIn</a>.</p>
     </div>
 
-    <form id="intake" action="https://formsubmit.co/olivier@chaine.net" method="POST">
-      <input type="hidden" name="_subject" value="Speaking request via chaine.net/talks">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://www.chaine.net/talks/?sent=1#book">
+    <form id="intake" action="https://script.google.com/macros/s/AKfycbx8qXDCtbCG0HFFd8XM3Fe6Iu6mVWyUIP3j1enH9r53Dv5RJ2pyMRV1-FaEL3-Y-Q3R/exec" method="POST">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="f"><label for="name">Your name</label><input id="name" name="Name" required autocomplete="name"></div>
@@ -424,6 +421,21 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 if (new URLSearchParams(location.search).get('sent') === '1') {
   document.getElementById('intake').classList.add('is-sent');
 }
+var intake = document.getElementById('intake');
+intake.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var btn = intake.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  fetch(intake.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(intake)) })
+    .then(function () {
+      intake.classList.add('is-sent');
+      document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    })
+    .catch(function () {
+      btn.disabled = false; btn.textContent = 'Send request →';
+      alert('Sorry, something went wrong. Please try again, or message me on LinkedIn.');
+    });
+});
 document.querySelectorAll('.copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var t = document.getElementById(b.dataset.copy).innerText.trim();

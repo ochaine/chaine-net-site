@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /herve/blog/nouvelles-dherve-archive.pdf
-
-Sitemap: https://www.chaine.net/sitemap.xml
